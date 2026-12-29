@@ -23,9 +23,31 @@ Durante la grabación, la escritura final y las pausas de un plan, Zenith solici
 
 Mantén la aplicación abierta, con la ventana visible, el equipo alimentado y la tapa del portátil abierta. El cierre de la tapa, la suspensión manual o una pausa de la interfaz pueden interrumpir la cadencia o la supervisión. Se comprueba el espacio del destino antes de cada toma. Una captura de un fotograma omite la prueba de escritura sostenida que se aplica a los clips.
 
+## Elegir la conexión en la MeLE o la MacBook
+
+| Qué quieres hacer | Qué elegir en **Equipo** | Conexión física |
+| --- | --- | --- |
+| Seguir el movimiento medio y vigilar la toma | Sky-Watcher EQ · módulo USB directo | Módulo al equipo que ejecuta Capture |
+| Usar el adaptador inalámbrico de motores | Sky-Watcher EQ · módulo Wi-Fi directo | Equipo conectado a la red del módulo |
+| Corregir la deriva con la imagen de captura | ASCOM Alpaca con PulseGuide | Servidor en la MeLE o controlador Alpaca compatible en la red |
+
+**Un solo controlador por puerto.** Si utilizas SynScan, EQMOD u otro programa para manejar el módulo, deja que ese programa controle el puerto y comparte la montura con Capture por Alpaca. Para pasar al modo directo, detén el seguimiento en el controlador anterior, desconéctalo y ciérralo. Si la aplicación está en la MacBook y el puerto está en la MeLE, configura Alpaca en la MeLE. El listado USB solo muestra puertos del equipo local.
+
+### Primera prueba directa con una EQM-35
+
+1. Comprueba el equilibrado, la alineación polar, los topes, el trípode y la holgura del cable. Centra un objeto nocturno fácil. Mantente al alcance de la parada física. La placa de motores carece de coordenadas celestes y de estado de aparcado fiable para este modo. Capture no hace GOTO ni volteo de meridiano en conexión directa.
+2. En **Equipo**, elige el enlace correcto. En USB usa la velocidad de tu interfaz. Son habituales 115200 bps para USB integrado y 9600 para EQDIR clásico. Un mando compatible debe estar en modo PC Direct. Usa el cable indicado para el módulo. En Wi-Fi confirma la IP privada del adaptador de motores, normalmente `192.168.4.1` en modo punto de acceso, con UDP 11880. Un servidor SynScan o Alpaca utiliza otro protocolo.
+3. Elige el hemisferio del lugar de observación y confirma las comprobaciones. **Ver puertos USB** lista posibles adaptadores serie, incluidos los de otros dispositivos. Identifica el correcto en el Administrador de dispositivos de Windows o en Información del Sistema de macOS. Si falta, comprueba el cable de datos y el controlador del adaptador. Usa **Conectar**. La consulta de placa no mueve los motores. Si hay control externo, detén el movimiento desde el programa que lo inició.
+4. Abre el mando con **M**. Comprueba placa, hemisferio y estado. Selecciona **Lunar** para la Luna o **Sideral** para una primera prueba planetaria. Con los ejes en reposo, cambiar de tasa no inicia el motor. Pulsa **Activar seguimiento** y verifica la dirección y el movimiento de AR. Prueba **Parar AR** y confirma que se detuvo antes de continuar.
+5. Activa de nuevo el seguimiento. En **Captura → Timelapse**, elige la misma tasa y prueba cinco fotogramas a intervalos de diez segundos. Revisa el desplazamiento y los archivos antes de alargar el plan. El seguimiento de base no corrige errores de alineación, deriva en declinación ni diferencias entre la velocidad media y la del objeto. Para corregirlos utiliza el guiado por imagen descrito abajo.
+
+**Parada y pérdida del enlace.** Acabar o cancelar un plan conserva el seguimiento. En modo directo, parar, desconectar o cerrar solicita detener el seguimiento que inició Capture. Una desconexión física puede dejar la placa en movimiento. Ante una parada sin confirmar, detén físicamente la montura y verifica los dos ejes. Solo entonces confirma en **Equipo** que se han detenido y libera la conexión. Vuelve a conectar y comprueba la dirección. Nunca dejes el equipo sin supervisión.
+
+Consulta el [protocolo de motores de Sky-Watcher](https://www.skywatcher.com/download/manual/application-development/) y la [guía de conexiones de SynScan](https://inter-static.skywatcher.com/downloads/synscan_app_manual_en_20230525.pdf#page=20). La compatibilidad depende de la placa, el firmware y el adaptador. Esta versión se ha probado con transportes, montura e imágenes simulados. La EQM-35 física sigue pendiente de validación.
+
 ## Seguir el objeto con ASCOM Alpaca
 
-- Conecta una montura desde **Equipo** o **Conectar montura Alpaca**. Alinea y centra el objeto con los controles de la montura. El GOTO, si está disponible, requiere revisión y confirmación por separado.
+- Conecta una montura desde **Equipo** o **Conectar montura**. Alinea y centra el objeto con los controles de la montura. El GOTO, si está disponible, requiere revisión y confirmación por separado.
 - En **Seguimiento con montura** selecciona una tasa anunciada por el controlador. Las opciones ASCOM son sideral, lunar, solar y King. Usa **Aplicar tasa** si la tasa difiere de la actual y **Activar seguimiento** si el seguimiento está apagado. Cada acción física requiere una pulsación y se comprueba mediante una lectura posterior. Si el controlador solo permite consultar el estado, activa el seguimiento desde el mando.
 - **Sin supervisión** permite capturar sin depender de una montura. En los otros modos, la aplicación comprueba identidad, conexión, aparcado, desplazamiento, seguimiento y tasa antes de cada toma. Durante la sesión también consulta el estado periódicamente. Un cambio de tasa, una desconexión, una parada solicitada, un desplazamiento o una lectura sin confirmar durante 10 s detienen el plan y solicitan cerrar el archivo activo.
 - **Cancelar** interrumpe la secuencia. En el visor ampliado con la tecla **H**, usa **Cancelar plan** junto a los controles de grabación, incluso entre tomas. El plan conserva la configuración de seguimiento de la montura. Para desactivarlo usa el mando flotante **Montura** o el controlador físico. La parada de movimientos y el seguimiento son funciones independientes en Alpaca.
@@ -48,5 +70,3 @@ El seguimiento de base lo proporciona la montura. Para añadir correcciones en a
 Cada corrección usa un solo eje, dura entre 50 y 500 ms y requiere dos imágenes recientes y estables. Las correcciones se hacen antes de las tomas y durante las pausas. Durante un clip actúa la tasa base. Se permiten hasta 20 pulsos por minuto incluida la calibración. El plan se interrumpe si desaparece la referencia, cambia el lado del meridiano informado, cambia la conexión, se oculta la ventana o la respuesta es incoherente. Un error al enviar un pulso requiere revisar el equipo. El guiado nunca recurre a MoveAxis ni repite una orden de resultado incierto.
 
 El soporte depende del controlador y del firmware. Para centrar se necesita un servidor que anuncie CanPulseGuide, confirme IsPulseGuiding y proporcione los estados y la tasa de seguimiento. Se comprueba SideOfPier cuando el controlador lo comunica. Una montura sin esas capacidades puede seguir con su tasa propia según lo que permita. Zenith no calcula efemérides ni realiza un volteo de meridiano. Mantén margen antes del meridiano y supervisa la sesión.
-
-Prueba la respuesta de tu combinación de cámara, óptica y montura antes de una sesión larga. La EQM-35 es la referencia de configuración. La validación física sigue pendiente.

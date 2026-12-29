@@ -1,6 +1,6 @@
 # Zenith Capture para macOS
 
-Versión 0.2.3 para pruebas de campo. Requiere macOS 13.3 o posterior.
+Versión 0.2.4 para pruebas de campo. Requiere macOS 13.3 o posterior.
 
 - **aarch64**: versión nativa para Apple Silicon. AVFoundation y los SDK con biblioteca ARM64 compatible.
 - **x86_64**: versión para Intel. También funciona con Rosetta en Apple Silicon y es la opción para los SDK Intel actuales de SVBONY, ZWO ASI y QHY.
@@ -14,3 +14,5 @@ La app solicita permiso de cámara y de red local cuando esas funciones lo requi
 Para reportar un problema, abre **Soporte y diagnóstico**, revisa el contenido, marca el consentimiento y exporta el JSON. Tú decides cómo compartirlo. No se envía automáticamente y no incluye imágenes de captura. Describe los pasos y adjunta ese archivo a tu reporte.
 
 Las actualizaciones se descargan del repositorio público y requieren una firma de actualización de Zenith Capture. Antes de instalar, detén el preview, las operaciones y desconecta los accesorios. Los archivos SHA256SUMS permiten comprobar la integridad de las descargas.
+
+Para una montura Sky-Watcher EQ conectada a la Mac, elige el módulo USB o Wi-Fi en Equipo. Si el cable llega a la MeLE, conecta desde la Mac al servidor Alpaca de la MeLE. El guiado por imagen requiere PulseGuide. Consulta https://github.com/eduardomg1499/zenith-capture/blob/main/GUIADO.md antes de comenzar.

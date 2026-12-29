@@ -6,6 +6,10 @@ Captura planetaria, lunar y solar para el ecosistema Zenith Astro Code.
 
 Este repositorio contiene instaladores públicos y el manifiesto de actualización.
 
+## Zenith Capture 0.2.4
+
+Los controles de señal y grabación se acoplan junto al visor. Con **G** puedes ajustar la señal en una ventana flotante. En **Equipo** elige la placa Sky-Watcher EQ por USB o Wi-Fi para el seguimiento de base, o un servidor Alpaca con PulseGuide para corregir la deriva con la cámara.
+
 ## Timelapse con la cámara de captura
 
 En **Captura → Timelapse** programa una secuencia de fotogramas o clips. Con una montura ASCOM Alpaca compatible, puedes activar **Centrar con la cámara de captura**. Zenith mide la respuesta de los dos ejes al iniciar y aplica correcciones breves entre tomas. Requiere seguimiento y PulseGuide confirmados. Supervisa la sesión y los límites de la montura. El seguimiento de base puede continuar activo al terminar.
