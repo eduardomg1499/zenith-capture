@@ -2,17 +2,15 @@
 
 Captura planetaria, lunar y solar para el ecosistema Zenith Astro Code.
 
-[Descargar instaladores y actualizaciones](https://github.com/eduardomg1499/zenith-capture/releases/latest) · [Zenith Astro Code](https://www.zenith-astro.com)
+[Descargar instaladores y actualizaciones](https://github.com/eduardomg1499/zenith-capture/releases/latest) · [Zenith Astro Code](https://www.zenith-astro.com/capture)
 
 Este repositorio contiene instaladores públicos y el manifiesto de actualización.
 
-## Zenith Capture 0.2.4
+## Zenith Capture 0.2.5
 
-Los controles de señal y grabación se acoplan junto al visor. Con **G** puedes ajustar la señal en una ventana flotante. En **Equipo** elige la placa Sky-Watcher EQ por USB o Wi-Fi para el seguimiento de base, o un servidor Alpaca con PulseGuide para corregir la deriva con la cámara.
+El timelapse puede corregir la deriva con la misma cámara de captura y un módulo Sky-Watcher EQ compatible conectado por **USB directo** a la MeLE o a la MacBook. El guiado USB es experimental. La nueva interfaz naranja mantiene visibles la exposición y la ganancia. Usa **G** para flotar la señal y **M** para abrir la montura.
 
-## Timelapse con la cámara de captura
-
-En **Captura → Timelapse** programa una secuencia de fotogramas o clips. Con una montura ASCOM Alpaca compatible, puedes activar **Centrar con la cámara de captura**. Zenith mide la respuesta de los dos ejes al iniciar y aplica correcciones breves entre tomas. Requiere seguimiento y PulseGuide confirmados. Supervisa la sesión y los límites de la montura. El seguimiento de base puede continuar activo al terminar.
+En **Equipo** conecta el módulo y activa el seguimiento. En **Captura → Timelapse**, selecciona la misma tasa y activa **Centrar con la cámara · USB directo**. Capture calibra los dos ejes al inicio y aplica correcciones entre tomas. Supervisa el recorrido y el meridiano. El seguimiento puede continuar al finalizar. También se admite Alpaca con PulseGuide y seguimiento de base por Wi-Fi directo.
 
 Consulta la [guía de conexión y primera prueba con una EQM-35](GUIADO.md). El guiado se ha probado en simulación. Para apuntar al Sol utiliza un filtro solar adecuado fijado delante de la óptica. Consulta la [guía de seguridad de NASA](https://science.nasa.gov/eclipses/safety/).
 

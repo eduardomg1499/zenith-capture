@@ -1,6 +1,6 @@
 # Zenith Capture para macOS
 
-Versión 0.2.4 para pruebas de campo. Requiere macOS 13.3 o posterior.
+Versión 0.2.5 para pruebas de campo. Requiere macOS 13.3 o posterior.
 
 - **aarch64**: versión nativa para Apple Silicon. AVFoundation y los SDK con biblioteca ARM64 compatible.
 - **x86_64**: versión para Intel. También funciona con Rosetta en Apple Silicon y es la opción para los SDK Intel actuales de SVBONY, ZWO ASI y QHY.
@@ -15,4 +15,4 @@ Para reportar un problema, abre **Soporte y diagnóstico**, revisa el contenido,
 
 Las actualizaciones se descargan del repositorio público y requieren una firma de actualización de Zenith Capture. Antes de instalar, detén el preview, las operaciones y desconecta los accesorios. Los archivos SHA256SUMS permiten comprobar la integridad de las descargas.
 
-Para una montura Sky-Watcher EQ conectada a la Mac, elige el módulo USB o Wi-Fi en Equipo. Si el cable llega a la MeLE, conecta desde la Mac al servidor Alpaca de la MeLE. El guiado por imagen requiere PulseGuide. Consulta https://github.com/eduardomg1499/zenith-capture/blob/main/GUIADO.md antes de comenzar.
+Para corregir la deriva con la misma cámara conecta el módulo Sky-Watcher EQ compatible por USB a la Mac que ejecuta Capture. En Equipo, elige USB y activa el seguimiento. En Captura → Timelapse activa el centrado USB experimental. Si el cable llega a la MeLE, abre Capture en esa PC o usa un servidor Alpaca con PulseGuide desde la Mac. Por Wi-Fi directo solo está disponible el seguimiento de base. Haz una prueba corta y vigilada siguiendo https://github.com/eduardomg1499/zenith-capture/blob/main/GUIADO.md antes de una sesión larga.
