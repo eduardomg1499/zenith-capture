@@ -1,6 +1,6 @@
 # Zenith Capture para macOS
 
-Versión 0.2.5 para pruebas de campo. Requiere macOS 13.3 o posterior.
+Versión 0.2.6 para pruebas de campo. Requiere macOS 13.3 o posterior.
 
 - **aarch64**: versión nativa para Apple Silicon. AVFoundation y los SDK con biblioteca ARM64 compatible.
 - **x86_64**: versión para Intel. También funciona con Rosetta en Apple Silicon y es la opción para los SDK Intel actuales de SVBONY, ZWO ASI y QHY.

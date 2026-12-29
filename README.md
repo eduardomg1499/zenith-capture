@@ -6,9 +6,13 @@ Captura planetaria, lunar y solar para el ecosistema Zenith Astro Code.
 
 Este repositorio contiene instaladores públicos y el manifiesto de actualización.
 
-## Zenith Capture 0.2.5
+## Zenith Capture 0.2.6
 
-El timelapse puede corregir la deriva con la misma cámara de captura y un módulo Sky-Watcher EQ compatible conectado por **USB directo** a la MeLE o a la MacBook. El guiado USB es experimental. La nueva interfaz naranja mantiene visibles la exposición y la ganancia. Usa **G** para flotar la señal y **M** para abrir la montura.
+**Horizonte** reúne las herramientas en una barra lateral y mantiene el visor en el centro. Pulsa **G** para ajustar exposición y ganancia en una ventana flotante, **M** para la montura y **H** para ampliar el visor.
+
+Arrastra una ventana hasta un borde para alinearla. Mantén **Alt** (Opción en Mac) para moverla libremente. Haz doble clic en el título para plegarla. El botón de los dos cuadrados abre **Ventanas y efectos**, donde puedes ajustar el color del vidrio o desactivar las transparencias.
+
+El timelapse puede corregir la deriva con la misma cámara de captura y un módulo Sky-Watcher EQ compatible conectado por **USB directo** a la MeLE o a la MacBook. El guiado USB es experimental.
 
 En **Equipo** conecta el módulo y activa el seguimiento. En **Captura → Timelapse**, selecciona la misma tasa y activa **Centrar con la cámara · USB directo**. Capture calibra los dos ejes al inicio y aplica correcciones entre tomas. Supervisa el recorrido y el meridiano. El seguimiento puede continuar al finalizar. También se admite Alpaca con PulseGuide y seguimiento de base por Wi-Fi directo.
 
