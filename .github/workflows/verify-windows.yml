@@ -1,0 +1,61 @@
+name: Verify Windows installer 0.2.5
+on:
+  push:
+    branches: ["verify/windows-v0.2.5"]
+permissions:
+  # GitHub requires push access to read an unpublished release.
+  # Only the download step receives the temporary token.
+  contents: write
+jobs:
+  upgrade:
+    if: github.repository == 'eduardomg1499/zenith-capture'
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - name: Fetch only the release installers and verify digests
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Invoke-WebRequest https://github.com/eduardomg1499/zenith-capture/releases/download/v0.2.4/Zenith.Capture_0.2.4_x64-setup.exe -OutFile old.exe
+          if ((Get-FileHash old.exe -Algorithm SHA256).Hash -ne 'fe6fd85900a0d88994917b989b65f017df98a3e03b02c631f24816960b06ac7c') { throw 'Invalid reference installer' }
+          gh release download v0.2.5 -R "$env:GITHUB_REPOSITORY" -p "Zenith.Capture_0.2.5_x64-setup.exe" -O current.exe
+          if ($LASTEXITCODE) { throw 'Cannot access release' }
+          $digest = (Get-FileHash current.exe -Algorithm SHA256).Hash
+          "Installer SHA-256 $digest"
+          if ($digest -ne '4eff502bff5c7a641631a0c4919a18ca2d1cb96bebad3ed5b04a078c3da32d19') { throw 'Invalid current installer' }
+          "Authenticode $((Get-AuthenticodeSignature current.exe).Status)"
+      - name: Install 0.2.4, update to 0.2.5 and check the GUI
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          function Get-ZenithCapture { Get-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*, HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\* -ErrorAction SilentlyContinue | Where-Object { $_.PSObject.Properties['DisplayName'] -and $_.DisplayName -eq 'Zenith Capture' } }
+          $previous = Start-Process .\old.exe -ArgumentList '/S' -Wait -PassThru
+          $old = Get-ZenithCapture
+          "Installed $($old.DisplayVersion)"
+          if ($previous.ExitCode -ne 0 -or @($old).Count -ne 1 -or $old.DisplayVersion -ne '0.2.4') { throw 'Reference installation failed' }
+          $update = Start-Process .\current.exe -ArgumentList '/S','/UPDATE' -Wait -PassThru
+          if ($update.ExitCode -ne 0) { throw "Upgrade failed $($update.ExitCode)" }
+          $app = Get-ZenithCapture
+          "Updated $($app.DisplayVersion)"
+          if (@($app).Count -ne 1 -or $app.DisplayVersion -ne '0.2.5') { throw 'Upgrade not registered' }
+          $exe = Get-ChildItem $app.InstallLocation.Trim('"') -Filter *.exe | Where-Object Name -ne 'uninstall.exe' | Select-Object -First 1
+          $process = Start-Process $exe.FullName -PassThru
+          Start-Sleep 20
+          $process.Refresh()
+          if ($process.HasExited) { throw "Application exited $($process.ExitCode)" }
+          $webview = @(Get-CimInstance Win32_Process -Filter "Name='msedgewebview2.exe'" | Where-Object ParentProcessId -eq $process.Id)
+          "Window $($process.MainWindowTitle) responding $($process.Responding) WebView2 processes $($webview.Count)"
+          if (!$process.Responding -or $process.MainWindowHandle -eq 0 -or !$webview.Count) { throw 'Window or WebView2 unavailable' }
+          $reportPath = Join-Path $env:LOCALAPPDATA 'com.emg.zenith.capture\logs\support-history.json'
+          $events = Get-Content -Raw -LiteralPath $reportPath | ConvertFrom-Json
+          $start = $events | Where-Object { $_.action -eq 'application_start' -and $_.version -eq '0.2.5' -and $_.arch -eq 'x86_64' } | Select-Object -Last 1
+          if (!$start) { throw 'Missing native application startup' }
+          $ready = $events | Where-Object { $_.session -eq $start.session -and $_.action -eq 'ui_ready' -and $_.status -eq 'ok' -and $_.native }
+          if (!$ready) { throw 'The native UI did not finish loading' }
+          $fault = $events | Where-Object { $_.session -eq $start.session -and $_.action -in 'panic','uncaught_error','unhandled_rejection' }
+          if ($fault) { throw 'Native UI reported an exception' }
+          "Native startup and UI ready on Windows x64"
+          if (!$process.CloseMainWindow() -or !$process.WaitForExit(15000)) { throw 'Application did not close normally' }
+          "Window closed successfully"
